@@ -2,6 +2,8 @@
 
 Tarayıcıda çalışan 3B uçuş simülasyonu. Gün doğarken Kapadokya'dan esinlenen bir arazide, balonların ve peribacalarının arasında tek motorlu bir uçak uçurursun. Kurulum ya da derleme gerekmez.
 
+**[Oyunu aç](https://sguven.github.io/kapadokya-ucus-simulasyonu/)**
+
 ![Balon turu](docs/tur.png)
 
 | Kokpit | Ana menü |
