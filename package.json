@@ -1,0 +1,11 @@
+{
+  "name": "kapadokya-ucus-simulasyonu",
+  "version": "1.0.0",
+  "description": "Tarayıcıda çalışan, Kapadokya üzerinde geçen 3B uçuş simülasyonu",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node --test test/*.test.js"
+  }
+}

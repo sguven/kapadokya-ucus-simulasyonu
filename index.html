@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kapadokya Uçuşu</title>
+<meta name="description" content="Tarayıcıda oynanan uçuş simülasyonu. Gün doğarken Kapadokya'da balonların arasından uç, piste in.">
+<meta name="theme-color" content="#17384a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23c8372d' d='M16 2a10 10 0 0 0-10 10c0 6 6 9 7 13h6c1-4 7-7 7-13A10 10 0 0 0 16 2z'/%3E%3Cpath fill='%23f6e7c8' d='M16 2c-5 4-5 16-2 23h4c3-7 3-19-2-23z'/%3E%3Cpath fill='%236d4527' d='M13 27h6v4h-6z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<link rel="modulepreload" href="vendor/three.module.min.js">
+</head>
+<body>
+<canvas id="view" aria-label="Uçuş görüntüsü"></canvas>
+<p id="loading">Vadiler hazırlanıyor</p>
+<div id="nogl" class="sheet" hidden><h2>3B görüntü açılamadı</h2><p>Tarayıcında WebGL kapalı. Donanım hızlandırmayı aç ya da başka bir tarayıcı dene.</p></div>
+
+<main id="menu" class="sheet" hidden>
+  <h1>Kapadokya Uçuşu</h1>
+  <p class="lead">Gün doğuyor, balonlar havada, motor çalışıyor.</p>
+  <div class="missions">
+    <button data-mission="serbest"><b>Serbest uçuş</b><span>Pistten kalk, istediğin yere git.</span></button>
+    <button data-mission="tur"><b>Balon turu</b><span>14 halkadan geç, süreni kır. <i id="best-tur"></i></span></button>
+    <button data-mission="inis"><b>İniş</b><span>Pistin 3,5 km önünde başla, yumuşak indir. <i id="best-inis"></i></span></button>
+  </div>
+  <fieldset>
+    <legend>Ayarlar</legend>
+    <label><input type="checkbox" id="assist" checked> Uçuş yardımı <small>uçağı dengede tutar</small></label>
+    <label><input type="checkbox" id="invert"> Yukarı ok burnu kaldırsın</label>
+    <label><input type="checkbox" id="sound" checked> Ses</label>
+  </fieldset>
+</main>
+
+<div class="hud">
+  <p id="goal" hidden></p>
+  <p id="msg" role="status" hidden></p>
+  <p id="warn" role="alert" hidden></p>
+  <div id="pointer" hidden><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 2l8 18-8-5-8 5z"/></svg><span></span></div>
+  <canvas id="panel" aria-hidden="true"></canvas>
+  <dl class="levers"><div><dt>Gaz</dt><dd id="thr"></dd><i><b id="thr-bar"></b></i></div><div><dt>Flap</dt><dd id="flap"></dd></div></dl>
+  <button id="pausebtn" data-action="pause">Duraklat</button>
+  <div class="touchui">
+    <div id="stick" aria-label="Kumanda kolu"><i></i></div>
+    <input id="throttle" type="range" min="0" max="100" value="0" aria-label="Gaz" tabindex="-1">
+    <div class="tbtns"><button data-action="camera">Kamera</button><button data-action="flaps">Flap</button><button id="brake">Fren</button></div>
+  </div>
+</div>
+
+<section id="pause" class="sheet" hidden>
+  <h2>Duraklatıldı</h2>
+  <p class="touchhelp">Sol daire kumanda kolu: aşağı çekince burun kalkar. Sağdaki sürgü gazdır. Flap düğmesi her dokunuşta bir kademe açar.</p>
+  <dl class="keys">
+    <div><dt><kbd>↓</kbd> <kbd>↑</kbd></dt><dd>Burnu kaldır, indir</dd></div>
+    <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Sola, sağa yat</dd></div>
+    <div><dt><kbd>Q</kbd> <kbd>E</kbd></dt><dd>Dümen ve yerde dönüş</dd></div>
+    <div><dt><kbd>R</kbd> <kbd>F</kbd></dt><dd>Gazı aç, kıs</dd></div>
+    <div><dt><kbd>G</kbd> <kbd>V</kbd></dt><dd>Flap aç, kapat</dd></div>
+    <div><dt><kbd>Boşluk</kbd></dt><dd>Fren</dd></div>
+    <div><dt><kbd>C</kbd></dt><dd>Kamera değiştir</dd></div>
+    <div><dt><kbd>Enter</kbd></dt><dd>Baştan başla</dd></div>
+    <div><dt><kbd>M</kbd></dt><dd>Sesi aç, kapat</dd></div>
+  </dl>
+  <div class="row"><button id="resume" class="primary">Devam et</button><button class="to-menu">Ana menü</button></div>
+</section>
+
+<section id="result" class="sheet" tabindex="-1" role="alertdialog" aria-labelledby="r-title" hidden>
+  <h2 id="r-title"></h2><div id="r-body"></div>
+  <div class="row"><button id="again" class="primary">Tekrar uç</button><button class="to-menu">Ana menü</button></div>
+</section>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
